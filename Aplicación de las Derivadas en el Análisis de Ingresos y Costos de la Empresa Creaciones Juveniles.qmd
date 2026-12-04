@@ -1,0 +1,166 @@
+---
+title: "Aplicación de las Derivadas en el Análisis de Ingresos y Costos de la Empresa Creaciones Juveniles"
+author: "GRUPO 3"
+format: html
+editor: visual
+fecha: Semana del 30 de noviembre al 4 de diciembre
+bibliography: "bibliografia CR (1).bib"
+notice: |
+  @*
+---
+
+# Ejercicio 1. Aplicación del Ingreso Marginal al Mandil de Gabardina
+
+La empresa **Creaciones Juveniles** comercializa mandiles de gabardina con un precio aproximado de venta de \$15 por unidad. Se estima que la relación precio-demanda está dada por:
+
+$$p(q)=15-0.05q$$
+
+donde:
+
+- $$q$$ representa la cantidad de mandiles vendidos.
+
+- $$p(q)$$representa el precio de venta por unidad.
+
+# El ingreso total está definido por:
+
+$$I(q)=p(q)\cdot q$$
+
+## Sustituyendo:
+
+$$I(q)=(15-0.05q)q$$
+
+$$I(q)=15q-0.05q^2$$
+
+## Derivando:
+
+$$I'(q)=\frac{d}{dq}(15q-0.05q^2)$$
+$$I'(q)=15-0.1q$$
+
+## Evaluando cuando se venden 60 mandiles:
+
+$$I'(60)=15-0.1(60)$$
+$$I'(60)=9$$
+
+Cuando Creaciones Juveniles vende y produce 60 mandiles de gabardina, cada unidad adicional vendida aumenta los ingresos aproximadamente en **9 dólares**. Esto indica que todavía existe una ganancia considerable por seguir incrementando las ventas.
+
+```{r}
+q <- seq(0, 200, 1)
+
+Ingreso <- 15*q - 0.05*q^2
+
+plot(
+  q,
+  Ingreso,
+  type="l",
+  col="purple",
+  lwd=2,
+  main="Ingreso Total del Mandil de Gabardina",
+  xlab="Cantidad Vendida",
+  ylab="Ingreso Total ($)"
+)
+
+grid()
+```
+
+### Análisis de la gráfica
+
+La gráfica presenta una curva parabólica cóncava hacia abajo. Inicialmente, a medida que aumenta la cantidad de mandiles vendidos, el ingreso total también aumenta debido al incremento de las ventas.
+
+Sin embargo, el crecimiento comienza a disminuir gradualmente porque el precio de venta disminuye conforme se venden más unidades. Esto se refleja en la pendiente de la curva, que se vuelve cada vez menor.
+
+El ingreso marginal positivo de **9 dólares** indica que la empresa todavía se encuentra en una etapa donde vender unidades adicionales incrementa sus ingresos. Por lo tanto, resulta conveniente seguir aumentando las ventas del producto.
+
+# Ejercicio 2. Regla de la Cadena Aplicada a Gorras Publicitarias
+
+La empresa **Creaciones Juveniles** fabrica gorras publicitarias para instituciones educativas y empresas.
+
+Su costo total de producción está representado por:
+
+$$C(x)=(x^2+5)^4$$
+
+donde:
+
+- $$x$$ representa la cantidad de lotes producidos.
+
+- $$C(x)$$ representa el costo total de producción.
+
+## Solución
+
+## Sea:
+
+$$u=x^2+5$$
+
+## Entonces:
+
+$$C(x)=u^4$$
+
+## Aplicando la regla de la cadena:
+
+$$\frac{dC}{dx}=4u^3\frac{du}{dx}$$
+
+## Derivamos la función interna:
+
+$$\frac{du}{dx}=2x$$
+
+## Sustituyendo:
+
+$$\frac{dC}{dx}=4(x^2+5)^3(2x)$$
+
+$$\frac{dC}{dx}=8x(x^2+5)^3$$
+
+## Por lo tanto, la derivada de la función de costo es:
+
+$$C'(x)=8x(x^2+5)^3$$
+
+## Evaluación
+
+Para una producción de $$x=4$$ lotes:
+
+$$C'(4)=8(4)(4^2+5)^3$$
+
+$$C'(4)=32(21)^3$$
+
+$$C'(4)=32(9261)$$
+
+$$C'(4)=296352$$
+
+## Resultado
+
+$$\boxed{C'(4)=296352}$$
+
+## Análisis
+
+El resultado obtenido indica que cuando la empresa produce 4 lotes de gorras publicitarias, el costo total aumenta a una tasa de 296352 unidades monetarias por cada lote adicional producido. La derivada es positiva, lo que demuestra que los costos continúan creciendo conforme aumenta la producción.
+
+Además, la forma de la función muestra que dicho crecimiento es acelerado; por lo tanto, Creaciones Juveniles debe controlar adecuadamente sus niveles de producción para evitar incrementos excesivos en los costos y mantener la rentabilidad de sus operaciones.
+
+```{r}
+x <- seq(0,10,0.1)
+
+Costo <- (x^2+5)^4
+
+plot(
+  x,
+  Costo,
+  type="l",
+  col="orange",
+  lwd=2,
+  main="Costo Total de Producción de Gorras Publicitarias",
+  xlab="Lotes Producidos",
+  ylab="Costo Total"
+)
+
+grid()
+```
+
+## Análisis de la Gráfica
+
+La gráfica representa el comportamiento del costo total de producción de gorras publicitarias en la empresa Creaciones Juveniles. Se observa una curva creciente, lo que indica que a medida que aumenta el número de lotes producidos, el costo total también aumenta.
+
+Al inicio, el crecimiento del costo es moderado; sin embargo, conforme la producción se incrementa, la pendiente de la curva se vuelve más pronunciada. Esto significa que los costos crecen cada vez más rápido debido al efecto de la función elevada a la cuarta potencia.
+
+La forma de la gráfica evidencia que existe una relación no lineal entre la cantidad producida y el costo total, por lo que pequeños aumentos en la producción pueden generar incrementos significativos en los costos.
+
+## Conclusión
+
+La aplicación de las derivadas permitió analizar el comportamiento de los ingresos y costos en la empresa Creaciones Juveniles. A través del ingreso marginal se determinó el efecto que tiene la venta de unidades adicionales sobre los ingresos, mientras que la regla de la cadena permitió evaluar cómo varían los costos de producción a medida que aumenta la actividad productiva. En conjunto, estos resultados demuestran que las derivadas son una herramienta útil para comprender el desempeño del negocio y apoyar la toma de decisiones orientadas a mejorar la rentabilidad y la eficiencia de la empresa.[@creacionesjuveniles]
